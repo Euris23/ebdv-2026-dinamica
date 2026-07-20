@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📬 CORREO XPRESS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Background floating icons -->
+    <div class="bg-decorations"></div>
+
+    <!-- Main Outer Container -->
+    <div class="device-container">
+        
+        <!-- Status Bar (Tablet Simulator) -->
+        <div class="status-bar">
+            <div class="left-icons" style="display: flex; gap: 8px; align-items: center;">
+                <span class="carrier-name" style="font-weight: 700; color: #fff; font-size: 0.8rem;">Xpress Net</span>
+                <span class="status-bar-time" style="font-size: 0.8rem;">12:00 PM</span>
+            </div>
+            <div class="right-icons" style="display: flex; gap: 8px; align-items: center;">
+                <!-- Wifi Icon -->
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" style="color: #10b981;">
+                    <path d="M12 21l-12-14.3c.3-.3 4.8-4.7 12-4.7s11.7 4.4 12 4.7l-12 14.3z"/>
+                </svg>
+                <!-- Battery Icon -->
+                <span style="font-size: 0.75rem; font-weight: 700; color: #9ca3af;">100%</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="color: #10b981;">
+                    <path d="M17 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm2 9h2v-4h-2v4z"/>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- 1. SCREEN: WELCOME -->
+        <div id="screen-welcome" class="screen screen-welcome active">
+            <div class="welcome-container window-container">
+                <div class="welcome-logo">📬</div>
+                <h1 class="welcome-title">CORREO XPRESS</h1>
+                <p class="welcome-subtitle">¡Nuevo mensaje recibido!<br>Selecciona una aplicación para descubrir tu misión.</p>
+                <button id="btn-start-game" class="btn-start">▶ COMENZAR</button>
+            </div>
+        </div>
+
+        <!-- 2. SCREEN: MAIN MENU -->
+        <div id="screen-menu" class="screen screen-menu">
+            <div class="menu-container window-container">
+                <div class="menu-header-wrapper">
+                    <div class="menu-header">
+                        <h2 class="menu-title">Aplicaciones</h2>
+                        <p class="menu-subtitle">Mensajes pendientes por leer</p>
+                    </div>
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <button id="btn-test-x" class="btn-test-x">🧪 Probar con X</button>
+                        <span class="status-bar-time" style="font-size: 1.15rem; font-weight: 700; color: var(--accent-blue);">12:00 PM</span>
+                    </div>
+                </div>
+                
+                <!-- Apps list grid -->
+                <div class="apps-grid-container">
+                    <div id="apps-grid" class="apps-grid">
+                        <!-- Injected via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. SCREEN: DETAILS & CHAT VIEW -->
+        <div id="screen-chat" class="screen screen-chat">
+            <div class="chat-container window-container">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div id="chat-header-icon" class="chat-header-icon"></div>
+                    <div class="chat-header-info">
+                        <div id="chat-header-name" class="chat-header-name">WhatsApp</div>
+                        <div class="chat-header-status">En línea - Escribiendo misión...</div>
+                    </div>
+                </div>
+
+                <!-- Unlock Countdown Overlay -->
+                <div id="unlock-overlay" class="unlock-overlay" style="display: none;">
+                    <div class="unlock-title">🔒 Desbloqueando mensaje...</div>
+                    <div id="unlock-number" class="unlock-number">3</div>
+                </div>
+
+                <!-- Chat Content Body -->
+                <div class="chat-body">
+                    
+                    <!-- Chat Bubble -->
+                    <div class="chat-bubble-container">
+                        <div class="chat-bubble" style="position: relative; padding-bottom: 25px;">
+                            <div id="chat-bubble-sender" class="chat-bubble-sender">WhatsApp</div>
+                            <div id="chat-bubble-msg" class="chat-bubble-msg">Buscando misiones encriptadas...</div>
+                            <!-- Blue Double Check "visto" metadata inside bubble -->
+                            <div class="chat-bubble-meta" style="position: absolute; bottom: 8px; right: 14px; display: flex; align-items: center; gap: 3px; color: #34B7F1; font-size: 0.75rem; font-weight: 700; line-height: 1;">
+                                <span style="letter-spacing: -3px; font-size: 1rem; font-weight: 900;">✓✓</span>
+                                <span>visto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timer Space -->
+                    <div id="chat-timer-area" class="timer-container">
+                        <div class="timer-ring-container">
+                            <!-- Progress Circle SVG -->
+                            <svg class="timer-circle" viewBox="0 0 130 130">
+                                <circle class="bg-ring" cx="65" cy="65" r="55"></circle>
+                                <circle class="progress-ring" cx="65" cy="65" r="55"></circle>
+                            </svg>
+                            <div id="timer-text" class="timer-text">15</div>
+                        </div>
+                        <div id="timer-status-msg" class="timer-status-msg">⏱ RETO CORRIENDO...</div>
+                    </div>
+
+                </div>
+
+                <!-- Action Footer -->
+                <div class="chat-footer">
+                    <div class="chat-footer-wrapper">
+                        <button id="btn-next-msg" class="btn-next">
+                            <span>➡ Siguiente mensaje</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. SCREEN: FINAL CELEBRATION -->
+        <div id="screen-final" class="screen screen-final">
+            <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+            
+            <div class="final-container window-container">
+                <div class="final-icon">🎉</div>
+                <h2 class="final-title">TODOS LOS MENSAJES ENTREGADOS</h2>
+                
+                <div class="final-quote-card">
+                    <p class="final-quote-text">"El mensaje más importante siempre viene de Dios."</p>
+                    <div class="final-quote-ref">Sagrada Escritura 📖</div>
+                </div>
+
+                <button id="btn-reset-final" class="btn-reset-game">Reiniciar Juego</button>
+            </div>
+        </div>
+
+        <!-- Dark Background Overlay for card focus transition -->
+        <div id="dark-overlay" class="dark-overlay"></div>
+
+        <!-- Floating Animator Access Toggle -->
+        <button id="animator-panel-toggle" class="animator-panel-toggle" title="Panel del Animador">⚙️</button>
+
+        <!-- Animator Drawer Overlay Control Panel -->
+        <div id="animator-panel" class="animator-panel">
+            <div class="panel-header">
+                <span class="panel-title">⚙️ Control del Animador</span>
+                <button id="panel-close" class="panel-close">✕</button>
+            </div>
+            <div class="panel-content">
+                
+                <div>
+                    <div class="control-group-title">Manejo de Tiempos</div>
+                    <div class="btn-grid-panel">
+                        <button id="panel-resume" class="btn-action-panel active-play">▶ Reanudar</button>
+                        <button id="panel-pause" class="btn-action-panel">⏸ Pausar</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="control-group-title">Navegación</div>
+                    <div class="btn-grid-panel">
+                        <button id="panel-next" class="btn-action-panel">➡ Siguiente Reto</button>
+                        <button id="panel-reset" class="btn-action-panel" style="color: #ef4444; border-color: rgba(239, 68, 68, 0.2);">🔄 Reset Completo</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="control-group-title">Bloquear/Desbloquear Tarjetas</div>
+                    <div id="cards-unlock-grid" class="cards-unlock-grid">
+                        <!-- Card state selectors injected dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
