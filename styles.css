@@ -588,6 +588,148 @@ body {
     transform: translateY(0);
 }
 
+/* --- Reveal Hidden Word Button --- */
+.btn-reveal {
+    width: 100%;
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s, background 0.2s;
+    animation: reveal-btn-glow 1.5s infinite alternate;
+}
+.btn-reveal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.45);
+}
+@keyframes reveal-btn-glow {
+    0%  { box-shadow: 0 5px 15px rgba(124, 58, 237, 0.25); }
+    100% { box-shadow: 0 5px 25px rgba(124, 58, 237, 0.55); }
+}
+
+/* --- Reveal Modal Overlay --- */
+.reveal-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: modal-fade-in 0.35s ease-out;
+}
+@keyframes modal-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.reveal-modal-card {
+    background: linear-gradient(145deg, #111827 0%, #1e293b 100%);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 24px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(124, 58, 237, 0.15);
+    animation: modal-card-slide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes modal-card-slide {
+    from { transform: translateY(30px) scale(0.95); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.reveal-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.reveal-modal-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #f3f4f6;
+}
+.reveal-modal-close {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: #9ca3af;
+    font-size: 1.1rem;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, color 0.2s;
+}
+.reveal-modal-close:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.reveal-modal-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Individual Bible verse card */
+.bible-verse-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 18px 20px;
+    transition: border-color 0.3s;
+}
+.bible-verse-card:hover {
+    border-color: rgba(124, 58, 237, 0.4);
+}
+.bible-ref {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #7c3aed;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+.bible-text {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #d1d5db;
+    font-weight: 500;
+}
+.bible-ver {
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Hidden word — strikethrough + highlight */
+.hidden-word {
+    color: #ef4444;
+    text-decoration: line-through;
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 2.5px;
+    font-weight: 800;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
 /* --- SCREEN: FINAL --- */
 .screen-final {
     justify-content: center;

@@ -267,6 +267,20 @@ function initGame() {
     // Reset game button on final screen
     document.getElementById('btn-reset-final').addEventListener('click', resetAllGame);
 
+    // Reveal hidden word modal listeners
+    document.getElementById('btn-reveal-word').addEventListener('click', () => {
+        document.getElementById('reveal-modal').style.display = 'flex';
+    });
+    document.getElementById('btn-close-reveal').addEventListener('click', () => {
+        document.getElementById('reveal-modal').style.display = 'none';
+    });
+    // Close modal if clicking outside the card
+    document.getElementById('reveal-modal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) {
+            e.currentTarget.style.display = 'none';
+        }
+    });
+
     // Status bar clock loop
     setInterval(updateStatusBarTime, 30000);
 }
@@ -391,10 +405,14 @@ function openChatView(app) {
         timerArea.style.display = 'none';
         btnNext.innerHTML = '✅ Mensaje entregado';
         btnNext.style.background = 'var(--correo-xpress)';
+        // Show the reveal button for Correo Xpress
+        document.getElementById('btn-reveal-word').style.display = 'flex';
     } else {
         timerArea.style.display = 'flex';
         btnNext.innerHTML = '➡ Siguiente mensaje';
         btnNext.style.background = 'var(--accent-green)';
+        // Hide the reveal button for all other apps
+        document.getElementById('btn-reveal-word').style.display = 'none';
     }
 
     // Trigger Locked overlay screen countdown (3, 2, 1)

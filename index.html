@@ -117,11 +117,43 @@
 
                 <!-- Action Footer -->
                 <div class="chat-footer">
-                    <div class="chat-footer-wrapper">
+                    <div class="chat-footer-wrapper" style="display:flex; flex-direction:column; gap:8px;">
+                        <!-- Reveal hidden word button (only for Correo Xpress) -->
+                        <button id="btn-reveal-word" class="btn-reveal" style="display:none;">
+                            🔍 Revelar palabra oculta
+                        </button>
                         <button id="btn-next-msg" class="btn-next">
                             <span>➡ Siguiente mensaje</span>
                         </button>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Revelar Palabra Oculta -->
+        <div id="reveal-modal" class="reveal-modal" style="display:none;">
+            <div class="reveal-modal-card">
+                <div class="reveal-modal-header">
+                    <span class="reveal-modal-title">📖 Palabra Oculta: <em style="color:#34B7F1;">Creación</em></span>
+                    <button id="btn-close-reveal" class="reveal-modal-close">✕</button>
+                </div>
+                <div class="reveal-modal-body">
+
+                    <div class="bible-verse-card">
+                        <div class="bible-ref">Marcos 10:6</div>
+                        <p class="bible-text">"Pero al principio de la <span class="hidden-word">creación</span>, varón y hembra los hizo Dios." <span class="bible-ver">(RVR1960)</span></p>
+                    </div>
+
+                    <div class="bible-verse-card">
+                        <div class="bible-ref">Marcos 13:19</div>
+                        <p class="bible-text">"Porque aquellos días serán de tribulación cual nunca ha habido desde el principio de la <span class="hidden-word">creación</span> que Dios creó, hasta este tiempo, ni la habrá." <span class="bible-ver">(RVR1960)</span></p>
+                    </div>
+
+                    <div class="bible-verse-card">
+                        <div class="bible-ref">Romanos 1:20</div>
+                        <p class="bible-text">"Porque las cosas invisibles de él, su eterno poder y deidad, se hacen claramente visibles desde la <span class="hidden-word">creación</span> del mundo, siendo entendidas por medio de las cosas hechas, de modo que no tienen excusa." <span class="bible-ver">(RVR1960)</span></p>
+                    </div>
+
                 </div>
             </div>
         </div>
